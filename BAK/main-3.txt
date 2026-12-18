@@ -1,0 +1,62 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"path/filepath"
+
+	"github.com/ForcemCS/go-web/views"
+	"github.com/go-chi/chi/v5"
+)
+
+func ExecuteTemplate(w http.ResponseWriter, fileparth string) {
+
+	tpl, err := views.Parse(fileparth)
+
+	if err != nil {
+		fmt.Printf("调用解析模板: %v", err)
+		http.Error(w, "There was an error parsing the template.", http.StatusInternalServerError)
+		return
+	}
+
+	tpl.Execute(w, nil)
+
+}
+
+func homeHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "missing.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func contactHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "contact.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func faqHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "faq.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func main() {
+	r := chi.NewRouter()
+	r.Get("/", homeHandler)
+	r.Get("/contact", contactHandler)
+	r.Get("/faq", faqHandler)
+
+	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "Page not found", http.StatusNotFound)
+	})
+
+	fmt.Println("Starting the Server on :3000 .....")
+	http.ListenAndServe(":3000", r)
+}

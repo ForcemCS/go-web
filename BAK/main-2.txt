@@ -1,0 +1,90 @@
+package main
+
+import (
+	"bytes"
+	"fmt"
+	"html/template"
+	"log"
+	"net/http"
+	"path/filepath"
+	"github.com/go-chi/chi/v5"
+)
+
+func ExecuteTemplate(w http.ResponseWriter, fileparth string) {
+
+	tpl, err := template.ParseFiles(fileparth)
+
+	if err != nil {
+		log.Printf("parsing temolate : %v", err)
+		http.Error(w,
+			"There was a error parsing template.",
+			http.StatusInternalServerError,
+		)
+
+		return
+
+	}
+
+	// type Buffer struct {
+	// 	buf      []byte
+	// 	off      int
+	// 	lastRead readOp
+	// }
+
+	var buf bytes.Buffer
+
+	// 执行渲染
+	err = tpl.Execute(&buf, nil)
+
+	if err != nil {
+		log.Panicf("executing template : %v", err)
+		http.Error(w, "There was an error executing the template.", http.StatusInternalServerError)
+
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, err = w.Write(buf.Bytes())
+	if err != nil {
+		log.Printf("writing response: %v", err)
+	}
+
+}
+
+func homeHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "home.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func contactHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "contact.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func faqHandler(w http.ResponseWriter, r *http.Request) {
+
+	tplPath := filepath.Join("templates", "faq.gohtml")
+
+	ExecuteTemplate(w, tplPath)
+
+}
+
+func main() {
+	r := chi.NewRouter()
+	r.Get("/", homeHandler)
+	r.Get("/contact", contactHandler)
+	r.Get("/faq", faqHandler)
+
+	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "Page not found", http.StatusNotFound)
+	})
+
+	fmt.Println("Starting the Server on :3000 .....")
+	http.ListenAndServe(":3000", r)
+}

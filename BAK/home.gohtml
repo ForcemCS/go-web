@@ -1,0 +1,13 @@
+<h1>Welcome to my awesome site!</h1>
+
+<!-- 为什么可以先调用，再定义? 参考: template.ParseFS -->
+{{template "lorem-ipsum"}}
+{{template "lorem-ipsum"}}
+{{template "lorem-ipsum"}}
+
+<!-- *Lorem Ipsum 是网页设计中经常使用的一种占位文本，也叫作假文、模拟文本。-->
+{{define "lorem-ipsum"}}
+<p>
+  这是一段用于测试网页布局的文本。
+</p>
+{{end}}

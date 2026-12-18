@@ -1,0 +1,28 @@
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"path/filepath"
+
+	"github.com/ForcemCS/go-web/controllers"
+	"github.com/ForcemCS/go-web/views"
+	"github.com/go-chi/chi/v5"
+)
+
+func main() {
+	r := chi.NewRouter()
+
+	homeTpl := views.Must(views.Parse(filepath.Join("templates", "home.gohtml")))
+	r.Get("/", controllers.StaticHandler(homeTpl))
+
+	contactTpl := views.Must(views.Parse(filepath.Join("templates", "contact.gohtml")))
+	r.Get("/contact", controllers.StaticHandler(contactTpl))
+
+	faqTpl := views.Must(views.Parse(filepath.Join("templates", "faq.gohtml")))
+	r.Get("/faq", controllers.StaticHandler(faqTpl))
+
+	fmt.Println("Starting the Server on :3000 .....")
+	http.ListenAndServe(":3000", r)
+
+}

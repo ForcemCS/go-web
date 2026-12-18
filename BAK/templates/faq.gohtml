@@ -1,0 +1,24 @@
+{{template "header"}}
+
+<h1>Frequently Asked Questions</h1>
+
+<ul>
+    {{range $index, $qa := .}}
+        <li>
+            <p>索引: {{$index}}</p>
+
+            {{template "qa" .}}
+        </li>
+    {{end}}
+</ul>
+
+{{template "footer"}}
+
+
+{{define "qa"}}
+    <p>问题: {{.Question}}</p>
+    <p>答案: {{.Answer}}</p>
+{{end}}
+
+
+

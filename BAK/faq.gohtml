@@ -1,0 +1,22 @@
+<h1>FAQ Page</h1>
+
+<!-- pre是 HTML 中的预格式化文本标签，可以保留文本中的空格、换行和缩进。
+<pre>{{printf "%+v" .}}</pre>
+-->
+
+
+<ul>
+    {{range $index, $qa := .}}
+        <li>
+            <p>索引: {{$index}}</p>
+
+            {{template "qa" .}}
+        </li>
+    {{end}}
+</ul>
+
+
+{{define "qa"}}
+    <p>问题: {{.Question}}</p>
+    <p>答案: {{.Answer}}</p>
+{{end}}
