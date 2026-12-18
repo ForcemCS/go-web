@@ -1,0 +1,27 @@
+# Go 编译产物和测试覆盖率
+/go-web
+/go_web
+/exp
+/bin/
+*.exe
+*.test
+*.coverprofile
+coverage.out
+
+# 本地 Go 工作区
+/go.work
+/go.work.sum
+
+# 本地环境变量和日志
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.log
+
+# 编辑器和系统文件
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
