@@ -20,8 +20,16 @@ func main() {
 	))
 	r.Get("/", controllers.StaticHandler(homeTpl))
 
-	r.Get("/contact", controllers.StaticHandler(
-		views.Must(views.ParseFS(templates.FS, "contact.gohtml", "tailwind.gohtml"))))
+	var usersC controllers.Users
+
+	// 启动时解析注册页面模板
+	usersC.Templates.New = views.Must(views.ParseFS(
+		templates.FS,
+		"signup.gohtml",
+		"tailwind.gohtml",
+	))
+
+	r.Get("/signup", usersC.New)
 
 	r.Get("/faq", controllers.FQA(
 		views.Must(views.ParseFS(templates.FS, "faq.gohtml", "tailwind.gohtml"))))

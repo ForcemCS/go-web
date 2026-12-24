@@ -37,6 +37,7 @@ func ParseFS(fsys fs.FS, pattern ...string) (Template, error) {
 	return Template{htmlTpl: htmlTpl}, nil
 }
 
+// 负责将 HTML 模板渲染到 HTTP 响应中
 func (t Template) Execute(w http.ResponseWriter, data any) {
 	var buf bytes.Buffer
 
