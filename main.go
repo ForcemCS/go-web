@@ -38,6 +38,7 @@ func main() {
 	usersC.Templates.New = signupTpl // 左边的类型是controllers.Template，右边的类型是views.templte,但是 views.Template 实现了 controllers.Template 接口，因此允许赋值
 
 	r.Get("/signup", usersC.New)
+	r.Post("/signup", usersC.Create)
 
 	r.Get("/faq", controllers.FQA(
 		views.Must(views.ParseFS(templates.FS, "faq.gohtml", "tailwind.gohtml"))))
