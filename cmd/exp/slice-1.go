@@ -12,7 +12,7 @@ func Sum(nums ...int) int {
 	return sum
 }
 
-func main() {
+func main11() {
 	a := Sum(1, 2, 3)
 	fmt.Println(a)
 }
